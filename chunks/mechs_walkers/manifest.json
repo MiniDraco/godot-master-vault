@@ -1,0 +1,199 @@
+{
+  "bundle": "mechs_walkers",
+  "chunks": [
+    {
+      "id": 128,
+      "project": "paladin3",
+      "file": "mech.gd",
+      "domain": "game",
+      "lines": 733,
+      "extends": "Walker",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(path: String, mech_class: String, pod_path := \"\")",
+        "active_weapons(side: String)",
+        "weapon_label(side: String)",
+        "select_group(g: int)",
+        "entry_point()",
+        "occupy()",
+        "tick(delta: float)",
+        "aim_at(p: Vector3)",
+        "view_dir()",
+        "torso_dir()",
+        "arm_locked()",
+        "barrel(n: Node3D)",
+        "slot_point(side: String, w: Dictionary)",
+        "slot_on(side: String, w: Dictionary)",
+        "drive_speed()",
+        "idle_tick(delta: float)"
+      ],
+      "summary": "Mech (DESIGN.md \u00a74.3), MechWarrior-style with the modern options. - Legs and torso are separate. Move input drives the legs (throttle + turn); look input moves the VIEW, and the aim point is what the screen centre covers (camera ray, first "
+    },
+    {
+      "id": 135,
+      "project": "paladin3",
+      "file": "walker.gd",
+      "domain": "game",
+      "lines": 270,
+      "extends": "CharacterBody3D",
+      "class_name": "Walker",
+      "exports": [],
+      "signals": [
+        "exited"
+      ],
+      "functions": [
+        "load_model(abs_path: String)",
+        "fit_collider(shrink := Vector3(0.8, 1.0, 0.8)",
+        "set_collider_height(h: float, base := 0.0)",
+        "gait(dist_step: float, stride: float, amt: float)",
+        "stride_for(v: float, v_top: float, cadence_top: float, min_len: float)",
+        "hide_in_fp(names: Array)",
+        "gait_step(cmd_v: float, delta: float, signed := true)",
+        "brace_step(kind: String, cmd: Vector3, delta: float, grip := 1.0)",
+        "brace_grab_tap()",
+        "track_grade(delta: float)",
+        "footfall_fx(fell: int, sf: float)",
+        "drive_speed()",
+        "fall(delta: float, g := 9.8)",
+        "mpt(p: Vector3)",
+        "fwd()",
+        "anchor_on(node_name: String, world_pos: Vector3)"
+      ],
+      "summary": "Shared base for legged machines (suit, mechs, loader): loads the rigged GLB, faces it forward (library models face +Z, Godot bodies face -Z), sizes a collider from the mesh, runs a gait through the GLB joint limits, and handles the board/ex"
+    },
+    {
+      "id": 133,
+      "project": "paladin3",
+      "file": "suit.gd",
+      "domain": "game",
+      "lines": 274,
+      "extends": "Walker",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(path: String)",
+        "entry_point()",
+        "occupy()",
+        "tick(delta: float)",
+        "drive_speed()",
+        "item_label(side: String)",
+        "idle_tick(delta: float)",
+        "hud()"
+      ],
+      "summary": "Power armour (DESIGN.md \u00a74.2): the pilot's own controls with weight added. - Same buttons as on foot; slower acceleration, heavier camera. - The legs follow the view at a capped rate; the waist twists (within its GLB limit) to cover the dif"
+    },
+    {
+      "id": 132,
+      "project": "paladin3",
+      "file": "rig.gd",
+      "domain": "game",
+      "lines": 203,
+      "extends": "RefCounted",
+      "class_name": "Rig",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "has(name: String)",
+        "joint(name: String)",
+        "limits(name: String, axis: String)",
+        "slide_limits(name: String, axis: String)",
+        "find_joint(j: String)",
+        "clamp_deg(name: String, axis: String, deg: float)",
+        "pose(name: String, deg: Dictionary)",
+        "slide(name: String, axis: String, m: float)",
+        "hardpoints(kind: String)"
+      ],
+      "summary": "A rigged library GLB loaded at runtime (the path player mods take). Joint type, side and limits come from the glTF node extras, which Godot keeps as node metadata (\"extras\"); the raw glTF JSON is the fallback, as in godot/main.gd. Every dri"
+    },
+    {
+      "id": 174,
+      "project": "paladin3",
+      "file": "weight.gd",
+      "domain": "game",
+      "lines": 532,
+      "extends": "RefCounted",
+      "class_name": "ImmWeight",
+      "exports": [],
+      "signals": [
+        "footfall"
+      ],
+      "functions": [
+        "plant(side: int, strength := 1.0)",
+        "speed()",
+        "top()",
+        "view_yaw()",
+        "update(dt: float, drive: bool)",
+        "yk_arm()",
+        "model_transform()",
+        "pose_arms(posed: bool)",
+        "head_offset()",
+        "head_euler()",
+        "release()",
+        "settled()"
+      ],
+      "summary": "Weight for one legged machine (controls/ Walker: suit, loader, mechs).  Everything is driven by the machine's own gait phase (walker.gd gait()), so the dip, the sway, the arms and the thump can never drift from the legs. A footfall is the m"
+    },
+    {
+      "id": 122,
+      "project": "paladin3",
+      "file": "brace.gd",
+      "domain": "game",
+      "lines": 299,
+      "extends": "RefCounted",
+      "class_name": "Brace",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "legs()",
+        "num(k: String)",
+        "force_n(grip := 1.0)",
+        "step(b: CharacterBody3D, cmd: Vector3, delta: float, grip := 1.0, push := true)",
+        "try_grab(b: CharacterBody3D, from: Vector3, dir: Vector3, extra := 0.0)",
+        "settle(delta: float)",
+        "release()",
+        "limit(wish: Vector3)",
+        "toggle_grab(b: CharacterBody3D, froms: Array, dir: Vector3, extra := 0.0)",
+        "summary()"
+      ],
+      "summary": "Brace, push and drag for anything that walks (pilot, suit, loader, mechs).  A walker that presses into something and stops leans into it with its feet planted and takes a short shuffle step now and then, instead of stepping in place. Each b"
+    },
+    {
+      "id": 170,
+      "project": "paladin3",
+      "file": "cockpit_view.gd",
+      "domain": "game",
+      "lines": 518,
+      "extends": "Node3D",
+      "class_name": "ImmCockpit",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "update(d: Dictionary, dt: float)",
+        "set_weather(rain: float, dust: float, wiped := 0.0)",
+        "set_glass_strength(s: float)",
+        "set_sun(dir: Vector3, color: Color)"
+      ],
+      "summary": "The cockpit you see from the pilot's eye in first person: a faceted window ring with struts, a header and a sill, glass panes (glass.gdshader: grime, scratches, reflections, dust and rain hooks), a dash carrying cockpit/ library items (gaug"
+    },
+    {
+      "id": 129,
+      "project": "paladin3",
+      "file": "mech_parts_anim.gd",
+      "domain": "game",
+      "lines": 292,
+      "extends": "RefCounted",
+      "class_name": "MechPartsAnim",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "begin()",
+        "update(delta: float, live: bool)"
+      ],
+      "summary": "Small-part life on a mech (heft.json \"<class>.parts\"), all visual and applied AFTER the mech has solved its aim and fired this tick; begin() puts every part it moves back to rest at the start of the next tick, so nothing here ever feeds the"
+    }
+  ],
+  "assets": []
+}

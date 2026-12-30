@@ -1,0 +1,119 @@
+{
+  "bundle": "audio_sfx",
+  "chunks": [
+    {
+      "id": 264,
+      "project": "paladin3",
+      "file": "sfx_bank.gd",
+      "domain": "game",
+      "lines": 412,
+      "extends": "Node",
+      "class_name": "SfxBank",
+      "exports": [
+        "manifest_path",
+        "max_voices",
+        "occlusion_mask"
+      ],
+      "signals": [],
+      "functions": [
+        "load_manifest(path := \"\")",
+        "has(id: String)",
+        "play(id: String, pos: Vector3, volume_db := 0.0, pitch := 1.0, parent: Node = null)",
+        "play_2d(id: String, volume_db := 0.0, pitch := 1.0)",
+        "play_footfall(kind: String, surface: String, impact: float, pos: Vector3, parent: Node = null)",
+        "start_loop(id: String, pos: Vector3, volume_db := 0.0, parent: Node = null)",
+        "start_loop_2d(id: String, volume_db := 0.0)",
+        "set_loop_db(p: Node, volume_db: float)",
+        "stop_loop(p: Node, fade_s := 0.12)",
+        "priority_of(id: String)",
+        "listener_pos()"
+      ],
+      "summary": "Plays the built SFX set (audio/godot/sfx) from its manifest.json, and owns the mix.  var sfx := SfxBank.new(); add_child(sfx)            # loads res://sfx/manifest.json sfx.play(\"autocannon_shot\", muzzle.global_position)  # near/far picked "
+    },
+    {
+      "id": 265,
+      "project": "paladin3",
+      "file": "sfx_combat.gd",
+      "domain": "game",
+      "lines": 221,
+      "extends": "Node",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(h: Node)",
+        "tick(delta: float)",
+        "now()",
+        "family_of(spec: Dictionary, u: Node)",
+        "ray(from: Vector3, dir: Vector3, shooter: Node, reach := 1500.0)",
+        "voice_hit(r: Dictionary, heavy: bool)"
+      ],
+      "summary": "Combat sounds for SfxHooks (slice_sfx.gd): every gun the player's machine fires, every AI round, HE detonations, and hits voiced by what they strike. Duck-typed reads only; it changes nothing in the modules it listens to (the two PvE cfg ca"
+    },
+    {
+      "id": 266,
+      "project": "paladin3",
+      "file": "sfx_machines.gd",
+      "domain": "game",
+      "lines": 230,
+      "extends": "Node",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(h: Node)",
+        "tick(delta: float)",
+        "surface_at(pos: Vector3, fallback := \"dirt\", human := false)"
+      ],
+      "summary": "Machine sounds for SfxHooks (slice_sfx.gd): vehicle engines and running gear, mech servos and hydraulics, the pilot's footsteps, and what surface a foot lands on. Duck-typed reads only.  - Vehicles: the player's truck and PvE vehicles (PveU"
+    },
+    {
+      "id": 263,
+      "project": "paladin3",
+      "file": "sfx_ambience.gd",
+      "domain": "game",
+      "lines": 149,
+      "extends": "Node",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(h: Node, combat_node: Node = null)",
+        "tick(delta: float)",
+        "is_day()",
+        "rain_level()",
+        "in_garage(p: Vector3)"
+      ],
+      "summary": "Ambience for SfxHooks (slice_sfx.gd): non-positional beds faded by place, time and weather, plus positional sweeteners. All on the Ambience bus, so gunfire ducks it (SfxBank DUCKED).  - Outdoors: wind always; forest birdsong by day, insects"
+    },
+    {
+      "id": 267,
+      "project": "paladin3",
+      "file": "sfx_ui.gd",
+      "domain": "game",
+      "lines": 104,
+      "extends": "Node",
+      "class_name": "",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(h: Node)"
+      ],
+      "summary": "UI sounds for SfxHooks (slice_sfx.gd), without editing the UI modules: every BaseButton and Slider in the tree is voiced as it appears (click / toggle / hover), and a few game states are polled or their signals connected. Runs while the tre"
+    },
+    {
+      "id": 171,
+      "project": "paladin3",
+      "file": "footfall_audio.gd",
+      "domain": "game",
+      "lines": 63,
+      "extends": "RefCounted",
+      "class_name": "ImmThump",
+      "exports": [],
+      "signals": [],
+      "functions": [],
+      "summary": "Footfall sound, synthesised once per class at load (no audio assets yet): a pitched-down sub thump, a short low-passed impact burst, an inharmonic metal clank and, a beat later, a servo hiss as the leg takes the load. Heavier classes are lo"
+    }
+  ],
+  "assets": []
+}

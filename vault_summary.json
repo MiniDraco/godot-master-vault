@@ -1,0 +1,35 @@
+{
+  "total_chunks": 1000,
+  "total_assets": 11298,
+  "chunks_by_project": {
+    "colony-ship-sdk": 51,
+    "foliageforge": 1,
+    "haul": 30,
+    "paladin3": 601,
+    "studio2": 10,
+    "voidlancer": 307
+  },
+  "assets_by_category": {
+    "mechs": 3643,
+    "cockpit": 1921,
+    "infinity": 1771,
+    "builds": 1217,
+    "weapons": 1019,
+    "importer": 651,
+    "vehicles": 404,
+    "ships_props": 354,
+    "game": 96,
+    "geo": 72,
+    "out": 36,
+    "foliage": 31,
+    "demo-map": 23,
+    "art": 15,
+    "humans": 14,
+    "brace": 14,
+    "assets": 10,
+    "export": 3,
+    "godot": 2,
+    "destruction": 2
+  },
+  "bashkit_150k_sqlite": "C:\\Users\\gamma\\.gemini\\antigravity\\scratch\\blender-machine-kitbash\\bashkit150k.sqlite"
+}

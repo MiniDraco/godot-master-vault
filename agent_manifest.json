@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "name": "godot-master-vault",
+  "organization": "MiniDraco",
+  "purpose": "Self-contained SQLite + JSON CLI database of reusable Godot 4 GDScript mechanics and 3D game assets so autonomous AI agents can reuse tested code and models instead of building from scratch.",
+  "engine": "Godot 4",
+  "database": "vault.sqlite",
+  "cli": "vault_cli.py",
+  "counts": {
+    "gdscript_and_scene_chunks": 1000,
+    "3d_assets": 11298,
+    "bashkit_mechanical_parts": 154201
+  },
+  "agent_commands": {
+    "stats": "python vault_cli.py stats --json",
+    "search": "python vault_cli.py search <query> --limit 8 --json",
+    "inspect_chunk": "python vault_cli.py inspect-chunk <id>",
+    "extract_chunk": "python vault_cli.py extract-chunk <id> --dest <target_dir>",
+    "extract_asset": "python vault_cli.py extract-asset <id> --dest <target_dir>"
+  },
+  "starter_bundles": [
+    "chunks/missiles_weapons/manifest.json",
+    "chunks/tanks_vehicles/manifest.json",
+    "chunks/mechs_walkers/manifest.json",
+    "chunks/destruction/manifest.json",
+    "chunks/audio_sfx/manifest.json"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "bundle": "tanks_vehicles",
+  "chunks": [
+    {
+      "id": 214,
+      "project": "paladin3",
+      "file": "pve_vehicle_body.gd",
+      "domain": "game",
+      "lines": 325,
+      "extends": "RigidBody3D",
+      "class_name": "PveVehicleBody",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(u: Node3D, st: Dictionary)",
+        "command(v: float, yaw: float, on := true)",
+        "heading()",
+        "forward_speed()",
+        "place(at: Vector3, yaw: float)"
+      ],
+      "summary": "The physical body of a PvE vehicle (2026-11-04, \"enemy tanks are not respecting physics\").  Before this a vehicle was a kinematic CharacterBody3D: it stayed level on any slope, climbed whatever its 42 deg floor angle allowed at full speed, "
+    },
+    {
+      "id": 191,
+      "project": "paladin3",
+      "file": "vehicle_motion.gd",
+      "domain": "game",
+      "lines": 584,
+      "extends": "Node",
+      "class_name": "VehicleMotion",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(vis_root: Node3D, sidecar: Dictionary, mass_t := 10.0)",
+        "gun_for(weapon_id: String, index := 0)",
+        "muzzle(g: Dictionary)",
+        "gun_dir(g: Dictionary)",
+        "laid(g: Dictionary, at: Vector3)",
+        "fired(g: Dictionary)",
+        "wreck(overlay: Material)",
+        "has_hatch(name: String)",
+        "set_hatch(name: String, open: bool)",
+        "hatch_opening(name: String)"
+      ],
+      "summary": "Visible running gear and guns on a library vehicle (vehicles/ rig contract, README \"Rig\"): - wheels and road wheels spin with the ground speed at their side (skid-steer: the inner track runs slower), sprockets and idlers too; - steered whee"
+    },
+    {
+      "id": 134,
+      "project": "paladin3",
+      "file": "truck.gd",
+      "domain": "game",
+      "lines": 423,
+      "extends": "VehicleBody3D",
+      "class_name": "",
+      "exports": [],
+      "signals": [
+        "exited"
+      ],
+      "functions": [
+        "setup(path: String)",
+        "fwd()",
+        "heading_yaw()",
+        "entry_point()",
+        "occupy()",
+        "speed()",
+        "tick(delta: float)",
+        "idle_tick(delta: float)",
+        "setup(hz: float, damping: float)",
+        "step(dt: float, target: float)",
+        "hud()"
+      ],
+      "summary": "Trucks (DESIGN.md \u00a74.5): a VehicleBody3D built from the library vehicle's own wheel list (positions, radii, which axles steer and drive), its spec mass, power and traction. Controls are arcade-first with SnowRunner's deliberate drivetrain v"
+    },
+    {
+      "id": 213,
+      "project": "paladin3",
+      "file": "pve_unit.gd",
+      "domain": "game",
+      "lines": 787,
+      "extends": "CharacterBody3D",
+      "class_name": "PveUnit",
+      "exports": [],
+      "signals": [
+        "died"
+      ],
+      "functions": [
+        "setup(w: Node, record: Dictionary, at: Vector3, yaw: float, visuals: bool)",
+        "fwd()",
+        "rids()",
+        "nav_radius()",
+        "speed_now()",
+        "condition()",
+        "ammo_fraction()",
+        "armed()",
+        "on_threat(from: Vector3, hit: bool)",
+        "take_hit(spec: Dictionary, kj: float, direct: bool, by: Node, dir := Vector3.ZERO)",
+        "result()"
+      ],
+      "summary": "One real machine spawned from a hidden-4X formation: a mech, a vehicle or a power-armour suit, with the sim's exact unit record (uid, design, loadout, condition, ammo).  Body: walkers are a kinematic CharacterBody3D; they turn on the spot a"
+    },
+    {
+      "id": 210,
+      "project": "paladin3",
+      "file": "pve_squad.gd",
+      "domain": "game",
+      "lines": 197,
+      "extends": "Node",
+      "class_name": "PveSquad",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "alert()",
+        "provoke(why: String)",
+        "hostile_to_player()",
+        "fighting()",
+        "strength_now()",
+        "may_bound(u: Node)",
+        "rally_point(u: Node)",
+        "exit_point(u: Node)"
+      ],
+      "summary": "The units of one engaged formation. Holds the order (attack / retreat) and the morale check: the squad pulls out when its strength falls under BREAK_AT of what it came with, when half its units are gone, when its ammo is nearly spent, or af"
+    },
+    {
+      "id": 218,
+      "project": "paladin3",
+      "file": "steer.gd",
+      "domain": "game",
+      "lines": 323,
+      "extends": "RefCounted",
+      "class_name": "PveSteer",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(u: Node3D, avoid_map: RID)",
+        "free_agent()",
+        "go(to: Vector3, speed: float, arrive := 3.0)",
+        "stop()",
+        "arrived()",
+        "desired(delta: float)",
+        "avoid(v: Vector3)"
+      ],
+      "summary": "Getting a machine to a point without pinning it on trees, buildings, wrecks or other machines.  Layers, cheapest last: 1. **Path:** a NavigationServer3D path on the world's navmesh for this machine's size (PveNav; trunks this machine snaps "
+    },
+    {
+      "id": 187,
+      "project": "paladin3",
+      "file": "crew.gd",
+      "domain": "game",
+      "lines": 199,
+      "extends": "RefCounted",
+      "class_name": "VehicleCrew",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "seat(v: VehicleMotion, crew: int, fac: String)",
+        "tick(dt: float, fighting: bool, suppression: float, aim: Vector3)",
+        "survivors(reason: String, crew_sys: float)",
+        "clear()"
+      ],
+      "summary": "A vehicle's visible crew (humans/ library bodies) and their bail-out. commander  head and shoulders out of hatch_commander (the hatch swung open), looking at the aim; ducks and closes the hatch under fire (suppression) or when the gun is bu"
+    },
+    {
+      "id": 188,
+      "project": "paladin3",
+      "file": "dismount.gd",
+      "domain": "game",
+      "lines": 191,
+      "extends": "Node3D",
+      "class_name": "CrewDismount",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(ground_fn: Callable, from: Vector3, threat_p: Vector3, look: String, cover: Callable = Callable()",
+        "hurt(dir: Vector3)",
+        "kill(dir: Vector3)"
+      ],
+      "summary": "A crew member who got out of a knocked-out vehicle, on foot (humans/ body + FootMotion): bail   up out of the hatch / door and down to the ground beside the hull, away from the threat run    to cover (behind the wreck or a nearby trunk / bu"
+    },
+    {
+      "id": 199,
+      "project": "paladin3",
+      "file": "nav_sensors.gd",
+      "domain": "game",
+      "lines": 112,
+      "extends": "RefCounted",
+      "class_name": "NavSensors",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "step(dt: float)",
+        "detects(u: Node3D)",
+        "eye_line(me: Node3D, u: Node3D)",
+        "signature(u: Node3D)"
+      ],
+      "summary": "The player's side of detection: which enemy units the machine you're in actually picks up. It mirrors PveWorld.detects (enemy -> player): inside your sensor range x the unit's signature, and with line of sight. Without this the satnav would"
+    }
+  ],
+  "assets": [
+    {
+      "id": 191,
+      "file": "assets/regime_mbt.glb",
+      "size_kb": 816.2
+    },
+    {
+      "id": 143,
+      "file": "assets/meridian_atgm_4x4.glb",
+      "size_kb": 210.6
+    },
+    {
+      "id": 178,
+      "file": "assets/regime_atgm_4x4.glb",
+      "size_kb": 200.2
+    },
+    {
+      "id": 219,
+      "file": "assets/res_rocket_truck.glb",
+      "size_kb": 306.0
+    }
+  ]
+}

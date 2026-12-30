@@ -1,0 +1,204 @@
+{
+  "bundle": "destruction",
+  "chunks": [
+    {
+      "id": 142,
+      "project": "paladin3",
+      "file": "building.gd",
+      "domain": "game",
+      "lines": 1019,
+      "extends": "Node3D",
+      "class_name": "Building",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(file: String, w: Node, pos: Vector3, removed: Array = [], hp_frac: Dictionary = {})",
+        "setup_prepared(P: Dictionary, w: Node, pos: Vector3, removed: Array = [], hp_frac: Dictionary = {},\n\t\tlook := {})",
+        "attach_look(L: Dictionary)",
+        "piece_parts(i: int)",
+        "debris_shards(i: int)",
+        "shard_mesh(sd: Dictionary)",
+        "piece_mesh(i: int, origin := Vector3.ZERO)",
+        "piece_of_shape(body: Object, shape_idx: int)",
+        "alive_count()",
+        "standing()",
+        "collapse()",
+        "restore_collapsed()",
+        "alive_mass()",
+        "world_centre(i: int)",
+        "damage(i: int, kj: float, how: String, push: Vector3 = Vector3.ZERO)",
+        "remove_piece(i: int, how: String, vel: Vector3 = Vector3.ZERO)"
+      ],
+      "summary": "One pre-fractured building (tools/prefracture.py): convex pieces, a support graph and a stress solver. Intact pieces live in sections (one StaticBody3D + one MeshInstance3D per ~40 pieces) so a hit rebuilds one small mesh and one small comp"
+    },
+    {
+      "id": 147,
+      "project": "paladin3",
+      "file": "mesh_cut.gd",
+      "domain": "game",
+      "lines": 830,
+      "extends": "RefCounted",
+      "class_name": "MeshCut",
+      "exports": [],
+      "signals": [],
+      "functions": [],
+      "summary": "Cuts a building's own map mesh (demo-map's GLB, read straight from the file so it can run on a worker thread) into its pre-fracture pieces, so a live building wears exactly the art the map showed: same triangles, UVs, normals, tangents and "
+    },
+    {
+      "id": 150,
+      "project": "paladin3",
+      "file": "town.gd",
+      "domain": "game",
+      "lines": 799,
+      "extends": "Node3D",
+      "class_name": "DestructionTown",
+      "exports": [],
+      "signals": [
+        "building_health",
+        "building_damaged",
+        "building_collapsed",
+        "building_repaired"
+      ],
+      "functions": [
+        "setup(map_buildings: Node3D, host_: Node, data_root := \"res://modules/destruction/data/\")",
+        "ids_near(p: Vector3, r: float)",
+        "touch(id: String)",
+        "replay_when_live(id: String, replay: Callable)",
+        "health(id: String)",
+        "is_destroyed(id: String)",
+        "damaged_near(pos: Vector3, r: float)",
+        "repair(id: String, amount: float)",
+        "collapse(id: String)",
+        "damage_of(id: String)",
+        "remove_building(id: String)",
+        "add_building(id: String, row: Dictionary, node: Node3D)",
+        "restore_damage(id: String, gone: Array, hp_frac: Dictionary, collapsed: bool, repair: float)",
+        "is_live(id: String)",
+        "building(id: String)",
+        "make_live(id: String)"
+      ],
+      "summary": "Every standing map building made destructible without paying for it up front (DESIGN.md \u00a72.7). A building starts as the map's own merged mesh plus proxy boxes (its outer walls with their real door and window openings, the plinth and the roo"
+    },
+    {
+      "id": 148,
+      "project": "paladin3",
+      "file": "rubble.gd",
+      "domain": "game",
+      "lines": 134,
+      "extends": "Node3D",
+      "class_name": "Rubble",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "add(b: Building, i: int, xf: Transform3D, s := -1)",
+        "remove_building(id: String)",
+        "flush()"
+      ],
+      "summary": "Persistent rubble. A settled piece stops being a rigid body: its mesh and convex shape are baked into the static body and merged mesh of its 12 m grid cell, so a street of rubble costs a handful of draw calls and no simulation. Pieces under"
+    },
+    {
+      "id": 145,
+      "project": "paladin3",
+      "file": "machine_damage.gd",
+      "domain": "game",
+      "lines": 180,
+      "extends": "RefCounted",
+      "class_name": "MachineDamage",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "night_raid()",
+        "children(name: String)",
+        "subtree(name: String)",
+        "hit(part: String, w: Dictionary, kj: float, direct := true)",
+        "dead_reason()",
+        "manifest(where: Dictionary)"
+      ],
+      "summary": "Per-part damage for a rigged library mech (DESIGN.md \u00a76). The state of each part is exactly the servicing system's instance (mechanics/DESIGN.md \u00a72): structure, cap, armour, ring, bolts {n, seized, sheared} and internals [{type, name, frac,"
+    },
+    {
+      "id": 221,
+      "project": "paladin3",
+      "file": "machine_parts.gd",
+      "domain": "game",
+      "lines": 774,
+      "extends": "Node",
+      "class_name": "MachineParts",
+      "exports": [],
+      "signals": [
+        "part_hit",
+        "crippled"
+      ],
+      "functions": [
+        "doll()",
+        "points(region: String)",
+        "health(region: String)",
+        "is_crippled(region: String)",
+        "resist(region: String)",
+        "radar()",
+        "hit(spec: Dictionary, kj: float, at = null, dir := Vector3.ZERO, direct := true)",
+        "hit_piece(pn: String, spec: Dictionary, kj: float, dir := Vector3.ZERO, direct := true)",
+        "piece_at(at: Vector3)",
+        "random_piece()",
+        "drawbacks()",
+        "effect(region: String)",
+        "apply(delta: float)",
+        "summary()"
+      ],
+      "summary": "Per-part health, typed damage and drawbacks for a machine the player sits in (mech, power suit, loader, truck). Child node \"Parts\" of the machine; the PartPanel HUD reads it.  State is one dict per physical PIECE (a GLB part node, or a name"
+    },
+    {
+      "id": 143,
+      "project": "paladin3",
+      "file": "destruction_world.gd",
+      "domain": "game",
+      "lines": 566,
+      "extends": "Node3D",
+      "class_name": "DestructionWorld",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "add_building(file: String, pos: Vector3, yaw: float)",
+        "add_mech(key: String, glb_path: String, data_path: String, seed: int, tint: Color)",
+        "spawn_debris(b: Building, i: int, vel: Vector3, dust: bool)",
+        "rubble_piece(b: Building, i: int, xf: Transform3D)",
+        "collapse_burst(b: Building)",
+        "forget(b: Building)",
+        "track_body(rb: RigidBody3D, kind: String, key: String)",
+        "event(kind: String, d: Dictionary)",
+        "contact(body: CharacterBody3D, mass_t: float, speed: float, delta: float)",
+        "shots(mech: Node, weapon_key: String)",
+        "summary()",
+        "swap_burst(b: Building, i: int)"
+      ],
+      "summary": "Host for destruction/'s buildings and wreck mechs on the real map: the `world` contract Building and Mech call back into (spawn_debris, track_body, event, stage, rubble), lifted from destruction/godot/main.gd with the scripted demo, ledger "
+    },
+    {
+      "id": 251,
+      "project": "paladin3",
+      "file": "wreck_site.gd",
+      "domain": "game",
+      "lines": 204,
+      "extends": "Node3D",
+      "class_name": "WreckSite",
+      "exports": [],
+      "signals": [
+        "stripped"
+      ],
+      "functions": [
+        "setup(dw: DestructionWorld, key: String, glb_path: String, dmg_path: String, svc_path: String,\n\t\tcatalog: Dictionary, seed: int)",
+        "lay(pos: Vector3, heading_deg: float, ground: Callable, bury := 0.4)",
+        "part_near(p: Vector3, reach := 2.5)",
+        "part_near_any(points: Array, reach := 2.5)",
+        "grab_point(slot: String, from: Vector3)",
+        "plan(slot: String)",
+        "describe(slot: String)",
+        "start(slot: String)",
+        "progress()",
+        "readiness()"
+      ],
+      "summary": "A downed mech you can strip in the field: destruction/'s Mech (the GLB with one hit box per part and MachineDamage) for the body, and ServiceRules (the mechanics/ port) for what may come off, in what order, with which tools and lifts. Both "
+    }
+  ],
+  "assets": []
+}

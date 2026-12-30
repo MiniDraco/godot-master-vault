@@ -1,0 +1,227 @@
+{
+  "bundle": "missiles_weapons",
+  "chunks": [
+    {
+      "id": 179,
+      "project": "paladin3",
+      "file": "infantry_projectile.gd",
+      "domain": "game",
+      "lines": 132,
+      "extends": "Node3D",
+      "class_name": "InfantryProjectile",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(a: PilotArms, s: Dictionary, at: Vector3, v: Vector3, k: String)"
+      ],
+      "summary": "A rocket or a thrown grenade in flight. Swept ray per tick (no physics body: cheap, no tunnelling). - rocket: flies straight at its launch speed (the booster burns out at the tube; we ignore its small drop), explodes on contact through Pilo"
+    },
+    {
+      "id": 182,
+      "project": "paladin3",
+      "file": "infantry_weapon.gd",
+      "domain": "game",
+      "lines": 133,
+      "extends": "RefCounted",
+      "class_name": "InfantryWeapon",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "per_unit()",
+        "per_shot()",
+        "reserve()",
+        "state()",
+        "can_fire()",
+        "auto()",
+        "mode_name()",
+        "next_mode()",
+        "fire()",
+        "start_reload()",
+        "tick(delta: float)",
+        "cancel_reload()",
+        "label()",
+        "to_dict()"
+      ],
+      "summary": "One carried weapon: its magazine, fire mode, rate of fire and reload, drawing reserve rounds from the pilot's ammo pools (PilotGear.ammo by calibre). Same verbs and HUD text as the mech's PveAmmo: \"mag/size +reserve\", \"RELOAD 1.2s\", \"EMPTY\""
+    },
+    {
+      "id": 183,
+      "project": "paladin3",
+      "file": "pilot_arms.gd",
+      "domain": "game",
+      "lines": 743,
+      "extends": "Node3D",
+      "class_name": "PilotArms",
+      "exports": [],
+      "signals": [
+        "fired",
+        "hit_unit",
+        "reload_started",
+        "swapped"
+      ],
+      "functions": [
+        "setup(host: Node, g: PilotGear, loadout: Dictionary)",
+        "weapon()",
+        "active()",
+        "can_act()",
+        "select(slot: String)",
+        "aim_point()",
+        "muzzle_point()",
+        "spread_mrad(w: InfantryWeapon)",
+        "resolve(spec: Dictionary, from: Vector3, dir: Vector3)",
+        "hurt(hit: Dictionary)",
+        "summary()"
+      ],
+      "summary": "The pilot's weapons on foot (child \"Arms\" of the pilot, game/modules/controls/pilot.gd): slots, swapping, aim-down-sights, firing through the same round paths as the mech (PvE units, destruction's buildings), magazines and reloads (Infantry"
+    },
+    {
+      "id": 205,
+      "project": "paladin3",
+      "file": "ammo.gd",
+      "domain": "game",
+      "lines": 154,
+      "extends": "RefCounted",
+      "class_name": "PveAmmo",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "state()",
+        "ready()",
+        "per_shot()",
+        "take(n := 1)",
+        "start_reload()",
+        "tick(delta: float)",
+        "total()",
+        "fraction()",
+        "room()",
+        "add_rounds(n: int)",
+        "round_kg()",
+        "label()",
+        "to_dict()"
+      ],
+      "summary": "One weapon's ammunition: a magazine, a reserve and a reload, from data/ammo.json (pve/tools/build_data.py: magazines per family, reserve from the ammo mass a mount carries).  var a := PveAmmo.make(\"hmg_small_006\") if a.ready(): a.take(1)   "
+    },
+    {
+      "id": 208,
+      "project": "paladin3",
+      "file": "player_ammo.gd",
+      "domain": "game",
+      "lines": 248,
+      "extends": "Node",
+      "class_name": "PlayerAmmo",
+      "exports": [],
+      "signals": [
+        "clicked",
+        "switched",
+        "resupplied",
+        "reload_started",
+        "reload_finishing"
+      ],
+      "functions": [
+        "attach(m: Node, loadout := {})",
+        "add_supply(node: Node3D, kind: String, stock_kg := NAN)",
+        "full()",
+        "summary()"
+      ],
+      "summary": "Finite ammo for a controls/ mech (controls/godot/scripts/mech.gd) without editing it.  The mech keeps its own trigger, groups and rate of fire. This node runs after it every physics tick (process_physics_priority) and: - counts each slot's "
+    },
+    {
+      "id": 220,
+      "project": "paladin3",
+      "file": "damage_types.gd",
+      "domain": "game",
+      "lines": 42,
+      "extends": "RefCounted",
+      "class_name": "DamageTypes",
+      "exports": [],
+      "signals": [],
+      "functions": [],
+      "summary": "The four damage types and what each does on top of the plate / soak rule (PveHull, DRules). Weapon stats already carry a type: weapons/stats.csv `damage_type` (kinetic | HE | incendiary), handheld/stats.csv `ballistics.damage_type`, ammo.js"
+    },
+    {
+      "id": 207,
+      "project": "paladin3",
+      "file": "hull.gd",
+      "domain": "game",
+      "lines": 212,
+      "extends": "RefCounted",
+      "class_name": "PveHull",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "condition()",
+        "hit(spec: Dictionary, kj: float, direct: bool, face := \"\")",
+        "summary()"
+      ],
+      "summary": "A machine's whole-hull damage, after destruction's MachineDamage.hit() (DRules constants), for the AI units and the player's mech alike: - armour soaks a share of every hit (SOAK_PEN through, SOAK_NONPEN stopped) and wears thinner; a round "
+    },
+    {
+      "id": 233,
+      "project": "paladin3",
+      "file": "render_fx.gd",
+      "domain": "game",
+      "lines": 320,
+      "extends": "Node3D",
+      "class_name": "RenderFX",
+      "exports": [
+        "lights"
+      ],
+      "signals": [],
+      "functions": [
+        "muzzle_flash(pos: Vector3, dir: Vector3, size := 1.0)",
+        "impact(pos: Vector3, normal: Vector3, size := 1.0)",
+        "launch_flare(pos: Vector3, color := WHITE, burn_s := 40.0, apex_m := 160.0)",
+        "ground_flare(pos: Vector3, color := RED, burn_s := 90.0)"
+      ],
+      "summary": "Light effects: muzzle flashes, impact sparks + dust, smoke, and flares (launched parachute flares and ground hand flares). Every effect is a short-lived node under this one; the lights are unshadowed OmniLight3Ds (Forward+ clusters them, so"
+    },
+    {
+      "id": 676,
+      "project": "voidlancer",
+      "file": "voidlancer_weapons.gd",
+      "domain": "src",
+      "lines": 221,
+      "extends": "",
+      "class_name": "Weapons",
+      "exports": [],
+      "signals": [],
+      "functions": [],
+      "summary": "weapons.gd \u2014 the armoury, as a data table.  Every entry has to answer \"what is this FOR\", or it is just a damage number with a different colour. The roles are deliberately circular so no single fit wins:  FLAK     proximity-fused burst. Can"
+    },
+    {
+      "id": 675,
+      "project": "voidlancer",
+      "file": "voidlancer_turret.gd",
+      "domain": "src",
+      "lines": 96,
+      "extends": "Node3D",
+      "class_name": "Turret",
+      "exports": [],
+      "signals": [],
+      "functions": [
+        "setup(team_: int, targets_: Array, bolt_parent_: Node3D)"
+      ],
+      "summary": "turret.gd \u2014 automated point defence.  A capital ship's answer to fighters is not manoeuvre, it is volume denial. Each turret slews at a finite rate, only covers an arc, and fires a weak bolt \u2014 so a single mount is survivable and a broadside"
+    },
+    {
+      "id": 959,
+      "project": "colony-ship-sdk",
+      "file": "colony-ship-sdk_ShipSentryTurret.gd",
+      "domain": "sdk",
+      "lines": 67,
+      "extends": "Node3D",
+      "class_name": "ShipSentryTurret",
+      "exports": [
+        "range_m",
+        "damage_per_burst",
+        "_fire_cd"
+      ],
+      "signals": [],
+      "functions": [
+        "fire_at_intruder(target: ShipIntruder)"
+      ],
+      "summary": "Security [SEC] Deployable Automated Sentry Turret (Aliens UA 571-C inspired!) Scans for nearby ShipIntruder nodes and auto-fires pulse bursts with ammo tracking."
+    }
+  ],
+  "assets": []
+}

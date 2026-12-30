@@ -1,0 +1,21 @@
+# MiniDraco Master Godot Asset & Mechanics Vault (llms.txt)
+> Self-contained SQLite database + JSON CLI of 1,000 reusable Godot 4 GDScript mechanics and 11,298 3D game assets (.glb/.obj), built for autonomous coding agents (Mistral, Claude, Qwen, Codex) so they can reuse tested systems instead of rebuilding them from scratch.
+
+## Quick Agent Usage (Zero Hallucination)
+Always query `vault_cli.py` with `--json` before writing new Godot 4 vehicle, mech, missile, weapon, destruction, or audio code:
+- `python vault_cli.py stats --json` — Database totals and categories.
+- `python vault_cli.py search "<topic>" --limit 8 --json` — Ranked search across 1,000 GDScript chunks and 11,298 3D assets.
+- `python vault_cli.py inspect-chunk <id>` — Full metadata: `extends`, `class_name`, `@export` params, signals, function signatures, and summary.
+- `python vault_cli.py extract-chunk <id> --dest <dir>` — Copy verified `.gd` + `.chunk.json` into a target Godot project.
+- `python vault_cli.py extract-asset <id> --dest <dir>` — Copy verified `.glb`/`.obj` into a target Godot project.
+
+## Pre-Stripped Starter Bundles (`chunks/`)
+- `chunks/missiles_weapons/` — Swept-ray rockets/grenades (`infantry_projectile.gd`), infantry & mech weapons, ammo/reloads, damage types, hull soak, flares/muzzle FX, turrets.
+- `chunks/tanks_vehicles/` — `RigidBody3D` tank physics (`pve_vehicle_body.gd`), wheel/track/turret animation (`vehicle_motion.gd`), `VehicleBody3D` truck, squad AI, steering, crew bail-out, plus `regime_mbt.glb` & ATGM carriers.
+- `chunks/mechs_walkers/` — Split legs/torso MechWarrior controller, `Walker` base, power-armor suit, runtime GLB rig loader, weight/brace physics, cockpit view.
+- `chunks/destruction/` — Pre-fractured buildings, runtime mesh cutting (`mesh_cut.gd`), destructible towns, persistent rubble, per-part machine damage.
+- `chunks/audio_sfx/` — Manifest-driven SFX bank, combat audio, vehicle/mech engines & servos, ambience, UI, footfalls.
+
+## SQLite Schema (`vault.sqlite`)
+- Table `chunks(id, project, domain, name, kind, lines, extends, class_name, exports, signals, functions, summary, tags, filepath)`
+- Table `assets(id, project, category, subcat, name, ext, size_kb, tags, filepath)`
